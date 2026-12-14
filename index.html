@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Celebration!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fullscreen confetti & firework canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating balloons layer -->
+  <div id="balloons-layer" aria-hidden="true"></div>
+
+  <main class="stage">
+    <!-- Screen 1: Name Input -->
+    <section id="input-screen" class="card input-card" aria-labelledby="intro-title">
+      <div class="badge" aria-hidden="true">🎉 Birthday Surprise</div>
+      <h1 id="intro-title" class="title">Who are we celebrating today?</h1>
+      <p class="subtitle">
+        Enter your name (or a friend&apos;s name) to light the candles and start the party.
+      </p>
+
+      <form id="birthday-form" class="name-form" novalidate>
+        <label for="name-input" class="sr-only">Your Name</label>
+        <div class="input-group">
+          <input
+            id="name-input"
+            type="text"
+            name="name"
+            placeholder="e.g., Alex"
+            maxlength="40"
+            autocomplete="given-name"
+            required
+          />
+          <button type="submit" class="btn btn-primary">
+            Celebrate 🎂
+          </button>
+        </div>
+        <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Screen 2: Personalized Celebration -->
+    <section
+      id="celebration-screen"
+      class="card celebration-card hidden"
+      aria-labelledby="celebration-heading"
+    >
+      <div class="top-controls">
+        <button id="back-btn" type="button" class="btn btn-ghost" title="Celebrate another name">
+          ← Change Name
+        </button>
+        <div class="right-controls">
+          <button id="music-btn" type="button" class="btn btn-ghost" aria-pressed="false">
+            🎵 Play Song
+          </button>
+          <button id="share-btn" type="button" class="btn btn-ghost">
+            🔗 Copy Link
+          </button>
+        </div>
+      </div>
+
+      <header class="celebration-header">
+        <p class="eyebrow">Make a wish &amp; celebrate</p>
+        <h1 id="celebration-heading" class="celebration-title">
+          Happy Birthday, <span id="display-name">Friend</span>!
+        </h1>
+        <p id="wish-message" class="wish-message">
+          Wishing you a year filled with laughter, unforgettable moments, and all your favorite things!
+        </p>
+      </header>
+
+      <!-- Interactive SVG Birthday Cake -->
+      <div class="cake-area">
+        <button
+          id="cake-btn"
+          type="button"
+          class="cake-button"
+          aria-label="Blow out the birthday candles"
+        >
+          <svg
+            class="cake-svg"
+            viewBox="0 0 260 220"
+            width="260"
+            height="220"
+            role="img"
+            aria-label="Birthday cake with three candles"
+          >
+            <!-- Plate -->
+            <ellipse cx="130" cy="196" rx="108" ry="14" fill="#e2e8f0" />
+            <ellipse cx="130" cy="193" rx="96" ry="10" fill="#f8fafc" />
+
+            <!-- Bottom tier -->
+            <rect x="46" y="136" width="168" height="54" rx="14" fill="#ff7eb6" />
+            <path
+              d="M46 150 Q67 166 88 150 T130 150 T172 150 T214 150 L214 136 Q214 128 200 128 L60 128 Q46 128 46 136 Z"
+              fill="#fff5f8"
+            />
+            <!-- Sprinkles bottom -->
+            <circle cx="72" cy="170" r="3" fill="#ffd166" />
+            <circle cx="104" cy="176" r="3" fill="#4cc9f0" />
+            <circle cx="134" cy="168" r="3" fill="#ffd166" />
+            <circle cx="164" cy="177" r="3" fill="#80ed99" />
+            <circle cx="190" cy="167" r="3" fill="#4cc9f0" />
+
+            <!-- Top tier -->
+            <rect x="74" y="86" width="112" height="46" rx="12" fill="#ff9ebb" />
+            <path
+              d="M74 98 Q92 112 110 98 T146 98 T186 98 L186 86 Q186 78 174 78 L86 78 Q74 78 74 86 Z"
+              fill="#ffffff"
+            />
+            <!-- Sprinkles top -->
+            <circle cx="96" cy="116" r="2.6" fill="#ffd166" />
+            <circle cx="128" cy="119" r="2.6" fill="#4cc9f0" />
+            <circle cx="158" cy="115" r="2.6" fill="#80ed99" />
+
+            <!-- Candles -->
+            <g class="candle">
+              <rect x="95" y="46" width="10" height="34" rx="3" fill="#4cc9f0" />
+              <rect x="95" y="54" width="10" height="5" fill="#ffffff" opacity="0.6" />
+              <rect x="95" y="66" width="10" height="5" fill="#ffffff" opacity="0.6" />
+              <line x1="100" y1="46" x2="100" y2="40" stroke="#334155" stroke-width="2" />
+              <g class="flame" transform="translate(100, 32)">
+                <path class="flame-outer" d="M0 -12 C6 -4 6 6 0 8 C-6 6 -6 -4 0 -12 Z" fill="#ff9f1c" />
+                <path class="flame-inner" d="M0 -7 C3 -2 3 4 0 6 C-3 4 -3 -2 0 -7 Z" fill="#fff3b0" />
+              </g>
+              <circle class="smoke" cx="100" cy="36" r="4" fill="#cbd5e1" />
+            </g>
+
+            <g class="candle">
+              <rect x="125" y="40" width="10" height="40" rx="3" fill="#ffd166" />
+              <rect x="125" y="50" width="10" height="5" fill="#ffffff" opacity="0.6" />
+              <rect x="125" y="64" width="10" height="5" fill="#ffffff" opacity="0.6" />
+              <line x1="130" y1="40" x2="130" y2="34" stroke="#334155" stroke-width="2" />
+              <g class="flame" transform="translate(130, 26)">
+                <path class="flame-outer" d="M0 -12 C6 -4 6 6 0 8 C-6 6 -6 -4 0 -12 Z" fill="#ff9f1c" />
+                <path class="flame-inner" d="M0 -7 C3 -2 3 4 0 6 C-3 4 -3 -2 0 -7 Z" fill="#fff3b0" />
+              </g>
+              <circle class="smoke" cx="130" cy="30" r="4" fill="#cbd5e1" />
+            </g>
+
+            <g class="candle">
+              <rect x="155" y="46" width="10" height="34" rx="3" fill="#9b5de5" />
+              <rect x="155" y="54" width="10" height="5" fill="#ffffff" opacity="0.6" />
+              <rect x="155" y="66" width="10" height="5" fill="#ffffff" opacity="0.6" />
+              <line x1="160" y1="46" x2="160" y2="40" stroke="#334155" stroke-width="2" />
+              <g class="flame" transform="translate(160, 32)">
+                <path class="flame-outer" d="M0 -12 C6 -4 6 6 0 8 C-6 6 -6 -4 0 -12 Z" fill="#ff9f1c" />
+                <path class="flame-inner" d="M0 -7 C3 -2 3 4 0 6 C-3 4 -3 -2 0 -7 Z" fill="#fff3b0" />
+              </g>
+              <circle class="smoke" cx="160" cy="36" r="4" fill="#cbd5e1" />
+            </g>
+          </svg>
+        </button>
+        <p id="cake-hint" class="cake-hint">
+          Tap the cake to blow out the candles &amp; make a wish!
+        </p>
+      </div>
+
+      <div class="action-bar">
+        <button id="candles-btn" type="button" class="btn btn-primary">
+          💨 Blow Out Candles
+        </button>
+        <button id="confetti-btn" type="button" class="btn btn-secondary">
+          🎊 More Confetti
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
